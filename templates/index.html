@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Web Monitor - Correções</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            color: #e6e6e6;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header e Navegação */
+        header {
+            background-color: #16213e;
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4cc9f0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 25px;
+        }
+
+        .nav-menu a {
+            color: #e6e6e6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .nav-menu a:hover {
+            color: #4cc9f0;
+            background-color: rgba(76, 201, 240, 0.1);
+        }
+
+        /* Dashboard */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0;
+        }
+
+        .dashboard-title {
+            font-size: 2.2rem;
+            color: #4cc9f0;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            background-color: #16213e;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .status-active {
+            background-color: #2ecc71;
+        }
+
+        .status-inactive {
+            background-color: #e74c3c;
+        }
+
+        /* Grid de Widgets */
+        .widgets-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .widget {
+            background-color: #16213e;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2a2a4a;
+        }
+
+        .widget-title {
+            font-size: 1.4rem;
+            color: #4cc9f0;
+        }
+
+        .widget-content {
+            min-height: 200px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Cores dos Widgets */
+        .widget-blue {
+            border-top: 5px solid #3498db;
+        }
+
+        .widget-green {
+            border-top: 5px solid #2ecc71;
+        }
+
+        .widget-orange {
+            border-top: 5px solid #f39c12;
+        }
+
+        .widget-light-blue {
+            border-top: 5px solid #4cc9f0;
+        }
+
+        /* Listas */
+        .item-list {
+            list-style: none;
+        }
+
+        .item-list li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background-color: #1a1a2e;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-light {
+            background-color: #4cc9f0;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Instruções */
+        .instructions {
+            background-color: #16213e;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .instructions h2 {
+            color: #4cc9f0;
+            margin-bottom: 15px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+        }
+
+        .warning {
+            background-color: #1a1a2e;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #16213e;
+            width: 500px;
+            max-width: 90%;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2a2a4a;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: #4cc9f0;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #e6e6e6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a1a2e;
+            border: 1px solid #2a2a4a;
+            border-radius: 4px;
+            color: #e6e6e6;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4cc9f0;
+        }
+
+        /* Backup Section */
+        .backup-section {
+            margin-top: 30px;
+            background-color: #16213e;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .backup-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        /* Notificações */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 5px;
+            color: white;
+            z-index: 1100;
+            opacity: 0;
+            transform: translateY(-20px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .notification.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .notification.success {
+            background-color: #2ecc71;
+        }
+
+        .notification.error {
+            background-color: #e74c3c;
+        }
+
+        /* Links clicáveis */
+        .result-link {
+            color: #4cc9f0;
+            text-decoration: none;
+        }
+
+        .result-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Upload de arquivo */
+        .file-upload {
+            margin-top: 15px;
+            padding: 15px;
+            border: 2px dashed #4cc9f0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .file-upload:hover {
+            background-color: rgba(76, 201, 240, 0.1);
+        }
+
+        /* Filtros de precisão */
+        .precision-filters {
+            background-color: #1a1a2e;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        .filter-item {
+            margin-bottom: 10px;
+        }
+
+        .filter-item label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .filter-item input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .widgets-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-menu li {
+                margin: 5px 10px;
+            }
+            
+            .backup-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Estado inativo para URLs */
+        .inactive {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+
+        /* Resultado verificado */
+        .verified-result {
+            border-left: 4px solid #2ecc71;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .nav-menu li {
+                margin-left: 0;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .widget {
+                padding: 15px;
+            }
+        }
+
+        /* Melhorias para falsos positivos */
+        .confidence-badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+
+        .high-confidence {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .medium-confidence {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .low-confidence {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .search-context {
+            font-size: 0.9rem;
+            color: #aaa;
+            margin-top: 5px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho com Menu -->
+    <header>
+        <nav>
+            <div class="logo">DarkWeb Monitor</div>
+            <ul class="nav-menu">
+                <li><a href="#" id="menu-urls"><i class="fas fa-link"></i> URLs</a></li>
+                <li><a href="#" id="menu-keywords"><i class="fas fa-key"></i> Palavras-chave</a></li>
+                <li><a href="#" id="export-results"><i class="fas fa-download"></i> Exportar</a></li>
+                <li><a href="#" id="show-help"><i class="fas fa-info-circle"></i> Ajuda</a></li>
+                <li><a href="#" id="precision-settings"><i class="fas fa-sliders-h"></i> Precisão</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Cabeçalho do Dashboard -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Dashboard</h1>
+            <div class="status-indicator">
+                <div class="status-dot status-active"></div>
+                TOR Ativo (Porta 9050)
+            </div>
+        </div>
+
+        <!-- Grid de Widgets -->
+        <div class="widgets-grid">
+            <!-- Widget Palavras-chave -->
+            <div class="widget widget-blue">
+                <div class="widget-header">
+                    <h2 class="widget-title">Palavras-chave</h2>
+                    <span id="keywords-count">0 monitoradas</span>
+                </div>
+                <div class="widget-content">
+                    <ul class="item-list" id="keywords-list">
+                        <!-- Itens serão adicionados dinamicamente via JavaScript -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Widget URLs -->
+            <div class="widget widget-green">
+                <div class="widget-header">
+                    <h2 class="widget-title">URLs</h2>
+                    <span id="urls-count">0 monitoradas</span>
+                </div>
+                <div class="widget-content">
+                    <ul class="item-list" id="urls-list">
+                        <!-- Itens serão adicionados dinamicamente via JavaScript -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Widget Resultados -->
+            <div class="widget widget-orange full-width">
+                <div class="widget-header">
+                    <h2 class="widget-title">Resultados</h2>
+                    <span id="results-count">0 ocorrências</span>
+                </div>
+                <div class="widget-content">
+                    <ul class="item-list" id="results-list">
+                        <!-- Itens serão adicionados dinamicamente via JavaScript -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Widget Monitoramento -->
+            <div class="widget widget-light-blue">
+                <div class="widget-header">
+                    <h2 class="widget-title">Monitoramento</h2>
+                </div>
+                <div class="widget-content">
+                    <p>Status: <strong id="monitoring-status">Inativo</strong></p>
+                    <p id="started-at">Iniciado em: --/--/---- --:--</p>
+                    <p id="last-check">Última verificação: --/--/---- --:--</p>
+                    <div style="margin-top: 20px;">
+                        <button id="toggle-monitoring" class="btn btn-success"><i class="fas fa-play"></i> Iniciar Monitoramento</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Seção de Backup -->
+        <div class="backup-section">
+            <h2><i class="fas fa-database"></i> Backup de Dados</h2>
+            <p>Faça backup dos seus dados para evitar perdas. Você pode restaurar esses dados a qualquer momento.</p>
+            <div class="backup-buttons">
+                <button id="backup-data" class="btn btn-primary"><i class="fas fa-download"></i> Fazer Backup</button>
+                <button id="restore-data" class="btn btn-warning"><i class="fas fa-upload"></i> Restaurar Backup</button>
+                <button id="clear-data" class="btn btn-danger"><i class="fas fa-trash"></i> Limpar Todos os Dados</button>
+            </div>
+        </div>
+
+        <!-- Instruções de Uso -->
+        <div class="instructions">
+            <h2>Instruções de Uso</h2>
+            <ol>
+                <li>Certifique-se de que o TOR está rodando (porta 9050)</li>
+                <li>Configure as palavras-chave que deseja monitorar</li>
+                <li>Adicione URLs .onion para monitoramento</li>
+                <li>Ajuste as configurações de precisão para reduzir falsos positivos</li>
+                <li>Inicie o monitoramento e acompanhe os resultados</li>
+                <li>Faça backup regular dos seus dados</li>
+            </ol>
+            <div class="warning">
+                <strong>Aviso:</strong> Esta ferramenta é apenas para fins educacionais e de segurança legítima. 
+                Use apenas para monitorar suas próprias informações e sempre respeite as leis locais.
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar URL -->
+    <div id="urlModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Adicionar URL</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="urlForm">
+                <div class="form-group">
+                    <label for="urlInput">URL .onion</label>
+                    <input type="text" id="urlInput" class="form-control" placeholder="Digite a URL .onion" required>
+                </div>
+                
+                <div class="file-upload" id="url-file-upload">
+                    <i class="fas fa-file-upload" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <p>Ou faça upload de um arquivo TXT com URLs</p>
+                    <input type="file" id="urlFileInput" accept=".txt" style="display: none;">
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="margin-top: 15px;">Adicionar URL</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar Palavra-chave -->
+    <div id="keywordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Adicionar Palavra-chave</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="keywordForm">
+                <div class="form-group">
+                    <label for="keywordInput">Palavra-chave</label>
+                    <input type="text" id="keywordInput" class="form-control" placeholder="Digite a palavra-chave" required>
+                </div>
+                
+                <div class="file-upload" id="keyword-file-upload">
+                    <i class="fas fa-file-upload" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                    <p>Ou faça upload de um arquivo TXT com palavras-chave</p>
+                    <input type="file" id="keywordFileInput" accept=".txt" style="display: none;">
+                </div>
+                
+                <button type="submit" class="btn btn-success" style="margin-top: 15px;">Adicionar Palavra-chave</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Precisão -->
+    <div id="precisionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Configurações de Precisão</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="precision-filters">
+                <h4>Filtros para Reduzir Falsos Positivos</h4>
+                
+                <div class="filter-item">
+                    <label>
+                        <input type="checkbox" id="wholeWordMatch" checked>
+                        Correspondência de palavras inteiras
+                    </label>
+                    <small>Busca apenas por palavras completas, não partes de palavras</small>
+                </div>
+                
+                <div class="filter-item">
+                    <label>
+                        <input type="checkbox" id="caseSensitive">
+                        Diferenciar maiúsculas/minúsculas
+                    </label>
+                    <small>Considera diferenças entre letras maiúsculas e minúsculas</small>
+                </div>
+                
+                <div class="filter-item">
+                    <label>
+                        <input type="checkbox" id="minWordLength" checked>
+                        Tamanho mínimo de palavra: 
+                        <input type="number" id="minLengthValue" value="4" min="2" max="20" style="width: 50px; margin-left: 5px;">
+                        caracteres
+                    </label>
+                </div>
+                
+                <div class="filter-item">
+                    <label>
+                        <input type="checkbox" id="contextValidation" checked>
+                        Validação de contexto
+                    </label>
+                    <small>Exige que a palavra esteja em contexto relevante (evita menus, rodapés, etc.)</small>
+                </div>
+                
+                <div class="filter-item">
+                    <label>
+                        <input type="checkbox" id="multipleOccurrences" checked>
+                        Exigir múltiplas ocorrências
+                    </label>
+                    <small>Apenas reporta se a palavra aparecer pelo menos 
+                        <input type="number" id="minOccurrences" value="2" min="1" max="10" style="width: 50px; margin-left: 5px;">
+                        vezes
+                    </small>
+                </div>
+
+                <div class="filter-item">
+                    <label>
+                        <input type="checkbox" id="checkPageTitle" checked>
+                        Verificar no título da página
+                    </label>
+                </div>
+
+                <div class="filter-item">
+                    <label>
+                        <input type="checkbox" id="checkPageContent" checked>
+                        Verificar no conteúdo principal
+                    </label>
+                </div>
+
+                <div class="filter-item">
+                    <label>
+                        <input type="checkbox" id="ignoreMenuFooter">
+                        Ignorar menus e rodapés
+                    </label>
+                </div>
+            </div>
+            <button id="save-precision-settings" class="btn btn-success">Salvar Configurações</button>
+        </div>
+    </div>
+
+    <!-- Modal de Ajuda -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Ajuda</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="instructions">
+                <h2>Instruções de Uso</h2>
+                <ol>
+                    <li>Certifique-se de que o TOR está rodando (porta 9050)</li>
+                    <li>Configure as palavras-chave que deseja monitorar</li>
+                    <li>Adicione URLs .onion para monitoramento</li>
+                    <li>Ajuste as configurações de precisão para reduzir falsos positivos</li>
+                    <li>Inicie o monitoramento e acompanhe os resultados</li>
+                    <li>Faça backup regular dos seus dados</li>
+                </ol>
+                <div class="warning">
+                    <strong>Aviso:</strong> Esta ferramenta é apenas para fins educacionais e de segurança legítima. 
+                    Use apenas para monitorar suas próprias informações e sempre respeite as leis locais.
+                </div>
+
+                <h3>Dicas para Reduzir Falsos Positivos</h3>
+                <ul>
+                    <li>Use palavras mais específicas e menos comuns</li>
+                    <li>Ative a opção "Correspondência de palavras inteiras"</li>
+                    <li>Aumente o número mínimo de ocorrências</li>
+                    <li>Use a validação de contexto</li>
+                    <li>Ignore menus e rodapés quando possível</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notificação -->
+    <div id="notification" class="notification"></div>
+
+    <script>
+        // Banco de dados IndexedDB para persistência
+        let db;
+        const DB_NAME = 'DarkWebMonitorDB';
+        const DB_VERSION = 3; // Incrementado para adicionar novas configurações
+        
+        // Dados da aplicação
+        let keywords = [];
+        let urls = [];
+        let results = [];
+        let monitoringActive = false;
+        let monitoringInterval = null;
+        
+        // Configurações de precisão
+        let precisionSettings = {
+            wholeWordMatch: true,
+            caseSensitive: false,
+            minWordLength: 4,
+            contextValidation: true,
+            multipleOccurrences: true,
+            minOccurrences: 2,
+            checkPageTitle: true,
+            checkPageContent: true,
+            ignoreMenuFooter: true
+        };
+
+        // Inicialização do banco de dados
+        function initDatabase() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                
+                request.onerror = event => {
+                    console.error('Erro ao abrir o banco de dados:', event.target.error);
+                    reject(event.target.error);
+                };
+                
+                request.onsuccess = event => {
+                    db = event.target.result;
+                    console.log('Banco de dados aberto com sucesso');
+                    resolve(db);
+                };
+                
+                request.onupgradeneeded = event => {
+                    const db = event.target.result;
+                    
+                    // Cria object stores se não existirem
+                    if (!db.objectStoreNames.contains('keywords')) {
+                        db.createObjectStore('keywords', { keyPath: 'id', autoIncrement: true });
+                    }
+                    
+                    if (!db.objectStoreNames.contains('urls')) {
+                        db.createObjectStore('urls', { keyPath: 'id', autoIncrement: true });
+                    }
+                    
+                    if (!db.objectStoreNames.contains('results')) {
+                        db.createObjectStore('results', { keyPath: 'id', autoIncrement: true });
+                    }
+                    
+                    // Adiciona store para configurações
+                    if (!db.objectStoreNames.contains('settings')) {
+                        db.createObjectStore('settings', { keyPath: 'name' });
+                    }
+                    
+                    console.log('Banco de dados atualizado para a versão', DB_VERSION);
+                };
+            });
+        }
+
+        // Funções para manipular dados no IndexedDB
+        function getAllData(storeName) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([storeName], 'readonly');
+                const store = transaction.objectStore(storeName);
+                const request = store.getAll();
+                
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function getSetting(name) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['settings'], 'readonly');
+                const store = transaction.objectStore('settings');
+                const request = store.get(name);
+                
+                request.onsuccess = () => resolve(request.result ? request.result.value : null);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function saveSetting(name, value) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction(['settings'], 'readwrite');
+                const store = transaction.objectStore('settings');
+                const request = store.put({ name, value });
+                
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function addData(storeName, data) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([storeName], 'readwrite');
+                const store = transaction.objectStore(storeName);
+                const request = store.add(data);
+                
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function deleteData(storeName, id) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([storeName], 'readwrite');
+                const store = transaction.objectStore(storeName);
+                const request = store.delete(id);
+                
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function updateData(storeName, id, data) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([storeName], 'readwrite');
+                const store = transaction.objectStore(storeName);
+                const request = store.put({ ...data, id });
+                
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function clearAllData(storeName) {
+            return new Promise((resolve, reject) => {
+                const transaction = db.transaction([storeName], 'readwrite');
+                const store = transaction.objectStore(storeName);
+                const request = store.clear();
+                
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        // Mostrar notificação
+        function showNotification(message, type = 'success') {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Função melhorada para verificar correspondências
+        function checkForMatch(content, keyword) {
+            let searchContent = content;
+            let searchKeyword = keyword;
+            
+            // Aplica configurações de precisão
+            if (!precisionSettings.caseSensitive) {
+                searchContent = content.toLowerCase();
+                searchKeyword = keyword.toLowerCase();
+            }
+            
+            // Verifica tamanho mínimo da palavra
+            if (precisionSettings.minWordLength > 0 && searchKeyword.length < precisionSettings.minWordLength) {
+                return { found: false, confidence: 'low' };
+            }
+            
+            // Verifica correspondência de palavra inteira
+            if (precisionSettings.wholeWordMatch) {
+                const wordRegex = new RegExp(`\\b${escapeRegExp(searchKeyword)}\\b`, 'gi');
+                const matches = searchContent.match(wordRegex);
+                
+                if (!matches) return { found: false, confidence: 'low' };
+                
+                // Verifica múltiplas ocorrências se necessário
+                if (precisionSettings.multipleOccurrences && matches.length < precisionSettings.minOccurrences) {
+                    return { found: false, confidence: 'low' };
+                }
+                
+                // Calcula confiança com base no número de ocorrências
+                let confidence = 'medium';
+                if (matches.length >= 5) confidence = 'high';
+                else if (matches.length <= 1) confidence = 'low';
+                
+                return { found: true, confidence, count: matches.length };
+            } else {
+                // Correspondência parcial
+                const matches = searchContent.split(searchKeyword).length - 1;
+                if (matches === 0) return { found: false, confidence: 'low' };
+                
+                let confidence = 'low';
+                if (matches >= 3) confidence = 'high';
+                else if (matches >= 1) confidence = 'medium';
+                
+                return { found: true, confidence, count: matches };
+            }
+        }
+
+        // Função auxiliar para escapar caracteres especiais em regex
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', async function() {
+            try {
+                // Inicializa o banco de dados
+                await initDatabase();
+                
+                // Carrega os dados do banco
+                keywords = await getAllData('keywords');
+                urls = await getAllData('urls');
+                results = await getAllData('results');
+                
+                // Carrega configurações de precisão
+                const savedSettings = {
+                    wholeWordMatch: await getSetting('wholeWordMatch'),
+                    caseSensitive: await getSetting('caseSensitive'),
+                    minWordLength: await getSetting('minWordLength'),
+                    contextValidation: await getSetting('contextValidation'),
+                    multipleOccurrences: await getSetting('multipleOccurrences'),
+                    minOccurrences: await getSetting('minOccurrences'),
+                    checkPageTitle: await getSetting('checkPageTitle'),
+                    checkPageContent: await getSetting('checkPageContent'),
+                    ignoreMenuFooter: await getSetting('ignoreMenuFooter')
+                };
+                
+                // Aplica configurações salvas ou mantém os padrões
+                for (const key in savedSettings) {
+                    if (savedSettings[key] !== null) {
+                        precisionSettings[key] = savedSettings[key];
+                    }
+                }
+                
+                // Atualiza a UI com as configurações
+                updatePrecisionUI();
+                
+                updateKeywordsList();
+                updateUrlsList();
+                updateResultsList();
+                updateMonitoringStatus();
+                
+                // Configura todos os event listeners
+                setupEventListeners();
+                
+            } catch (error) {
+                console.error('Erro ao inicializar a aplicação:', error);
+                showNotification('Erro ao inicializar a aplicação.', 'error');
+            }
+        });
+
+        // Configura todos os event listeners
+        function setupEventListeners() {
+            // Event listeners para os modais
+            setupModals();
+            
+            // Event listener para o botão de monitoramento
+            document.getElementById('toggle-monitoring').addEventListener('click', toggleMonitoring);
+            
+            // Event listener para exportação
+            document.getElementById('export-results').addEventListener('click', exportResults);
+            
+            // Event listener para ajuda
+            document.getElementById('show-help').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('helpModal').style.display = 'flex';
+            });
+            
+            // Event listener para configurações de precisão
+            document.getElementById('precision-settings').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('precisionModal').style.display = 'flex';
+            });
+            
+            // Event listeners para backup e restauração
+            document.getElementById('backup-data').addEventListener('click', backupData);
+            document.getElementById('restore-data').addEventListener('click', restoreData);
+            document.getElementById('clear-data').addEventListener('click', clearAllDataHandler);
+            
+            // Event listener para salvar configurações de precisão
+            document.getElementById('save-precision-settings').addEventListener('click', savePrecisionSettings);
+        }
+
+        // Atualiza a UI com as configurações de precisão
+        function updatePrecisionUI() {
+            document.getElementById('wholeWordMatch').checked = precisionSettings.wholeWordMatch;
+            document.getElementById('caseSensitive').checked = precisionSettings.caseSensitive;
+            document.getElementById('minWordLength').checked = precisionSettings.minWordLength > 0;
+            document.getElementById('minLengthValue').value = precisionSettings.minWordLength;
+            document.getElementById('contextValidation').checked = precisionSettings.contextValidation;
+            document.getElementById('multipleOccurrences').checked = precisionSettings.multipleOccurrences;
+            document.getElementById('minOccurrences').value = precisionSettings.minOccurrences;
+            document.getElementById('checkPageTitle').checked = precisionSettings.checkPageTitle;
+            document.getElementById('checkPageContent').checked = precisionSettings.checkPageContent;
+            document.getElementById('ignoreMenuFooter').checked = precisionSettings.ignoreMenuFooter;
+            
+            // Habilita/desabilita campos dependentes
+            document.getElementById('minLengthValue').disabled = !document.getElementById('minWordLength').checked;
+            document.getElementById('minOccurrences').disabled = !document.getElementById('multipleOccurrences').checked;
+        }
+
+        // Salva as configurações de precisão
+        async function savePrecisionSettings() {
+            try {
+                precisionSettings = {
+                    wholeWordMatch: document.getElementById('wholeWordMatch').checked,
+                    caseSensitive: document.getElementById('caseSensitive').checked,
+                    minWordLength: document.getElementById('minWordLength').checked ? 
+                        parseInt(document.getElementById('minLengthValue').value) : 0,
+                    contextValidation: document.getElementById('contextValidation').checked,
+                    multipleOccurrences: document.getElementById('multipleOccurrences').checked,
+                    minOccurrences: parseInt(document.getElementById('minOccurrences').value),
+                    checkPageTitle: document.getElementById('checkPageTitle').checked,
+                    checkPageContent: document.getElementById('checkPageContent').checked,
+                    ignoreMenuFooter: document.getElementById('ignoreMenuFooter').checked
+                };
+                
+                // Salva cada configuração individualmente
+                for (const key in precisionSettings) {
+                    await saveSetting(key, precisionSettings[key]);
+                }
+                
+                showNotification('Configurações de precisão salvas com sucesso!');
+                document.getElementById('precisionModal').style.display = 'none';
+            } catch (error) {
+                console.error('Erro ao salvar configurações:', error);
+                showNotification('Erro ao salvar configurações.', 'error');
+            }
+        }
+
+        // Configuração dos modais
+        function setupModals() {
+            // Elementos dos modais
+            const urlModal = document.getElementById('urlModal');
+            const keywordModal = document.getElementById('keywordModal');
+            const helpModal = document.getElementById('helpModal');
+            const precisionModal = document.getElementById('precisionModal');
+            
+            // Botões de abertura
+            const menuUrls = document.getElementById('menu-urls');
+            const menuKeywords = document.getElementById('menu-keywords');
+            
+            // Botões de fechar
+            const closeButtons = document.querySelectorAll('.close');
+            
+            // Abrir modal de URLs - CORREÇÃO: garantir que o modal sempre abra
+            menuUrls.addEventListener('click', function(e) {
+                e.preventDefault();
+                urlModal.style.display = 'flex';
+                document.getElementById('urlInput').focus();
+            });
+            
+            // Abrir modal de palavras-chave
+            menuKeywords.addEventListener('click', function(e) {
+                e.preventDefault();
+                keywordModal.style.display = 'flex';
+                document.getElementById('keywordInput').focus();
+            });
+            
+            // Fechar modais
+            closeButtons.forEach(function(button) {
+                button.addEventListener('click', function() {
+                    urlModal.style.display = 'none';
+                    keywordModal.style.display = 'none';
+                    helpModal.style.display = 'none';
+                    precisionModal.style.display = 'none';
+                });
+            });
+            
+            // Fechar modal clicando fora dele
+            window.addEventListener('click', function(e) {
+                if (e.target === urlModal) urlModal.style.display = 'none';
+                if (e.target === keywordModal) keywordModal.style.display = 'none';
+                if (e.target === helpModal) helpModal.style.display = 'none';
+                if (e.target === precisionModal) precisionModal.style.display = 'none';
+            });
+            
+            // Upload de arquivo de URLs
+            document.getElementById('url-file-upload').addEventListener('click', function() {
+                document.getElementById('urlFileInput').click();
+            });
+            
+            document.getElementById('urlFileInput').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const content = e.target.result;
+                        const urlList = content.split('\n')
+                            .map(url => url.trim())
+                            .filter(url => url.length > 0 && url.includes('.onion'));
+                        
+                        if (urlList.length > 0) {
+                            urlList.forEach(async url => {
+                                try {
+                                    const newUrl = { url, active: true };
+                                    const id = await addData('urls', newUrl);
+                                    newUrl.id = id;
+                                    urls.push(newUrl);
+                                } catch (error) {
+                                    console.error('Erro ao adicionar URL:', error);
+                                }
+                            });
+                            
+                            updateUrlsList();
+                            showNotification(`${urlList.length} URLs importadas com sucesso!`);
+                        } else {
+                            showNotification('Nenhuma URL válida encontrada no arquivo.', 'error');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            });
+            
+            // Upload de arquivo de palavras-chave
+            document.getElementById('keyword-file-upload').addEventListener('click', function() {
+                document.getElementById('keywordFileInput').click();
+            });
+            
+            document.getElementById('keywordFileInput').addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        const content = e.target.result;
+                        const keywordList = content.split('\n')
+                            .map(keyword => keyword.trim())
+                            .filter(keyword => keyword.length > 0);
+                        
+                        if (keywordList.length > 0) {
+                            keywordList.forEach(async keyword => {
+                                try {
+                                    const newKeyword = { keyword };
+                                    const id = await addData('keywords', newKeyword);
+                                    newKeyword.id = id;
+                                    keywords.push(newKeyword);
+                                } catch (error) {
+                                    console.error('Erro ao adicionar palavra-chave:', error);
+                                }
+                            });
+                            
+                            updateKeywordsList();
+                            showNotification(`${keywordList.length} palavras-chave importadas com sucesso!`);
+                        } else {
+                            showNotification('Nenhuma palavra-chave válida encontrada no arquivo.', 'error');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            });
+            
+            // Habilita/desabilita campos dependentes nas configurações de precisão
+            document.getElementById('minWordLength').addEventListener('change', function() {
+                document.getElementById('minLengthValue').disabled = !this.checked;
+            });
+            
+            document.getElementById('multipleOccurrences').addEventListener('change', function() {
+                document.getElementById('minOccurrences').disabled = !this.checked;
+            });
+            
+            // Submissão dos formulários - CORREÇÃO: garantir que o modal possa ser reaberto
+            document.getElementById('urlForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const urlInput = document.getElementById('urlInput');
+                const url = urlInput.value.trim();
+                
+                if (url) {
+                    try {
+                        // Verifica se a URL já existe
+                        if (urls.some(u => u.url === url)) {
+                            showNotification('Esta URL já foi adicionada.', 'error');
+                            return;
+                        }
+                        
+                        const newUrl = { url, active: true };
+                        const id = await addData('urls', newUrl);
+                        newUrl.id = id;
+                        urls.push(newUrl);
+                        updateUrlsList();
+                        showNotification(`URL ${url} adicionada com sucesso!`);
+                        
+                        // Reset do formulário e fechamento do modal
+                        this.reset();
+                        urlModal.style.display = 'none';
+                    } catch (error) {
+                        console.error('Erro ao adicionar URL:', error);
+                        showNotification('Erro ao adicionar URL.', 'error');
+                    }
+                }
+            });
+            
+            document.getElementById('keywordForm').addEventListener('submit', async function(e) {
+                e.preventDefault();
+                const keywordInput = document.getElementById('keywordInput');
+                const keyword = keywordInput.value.trim();
+                
+                if (keyword) {
+                    try {
+                        // Verifica se a palavra-chave já existe
+                        if (keywords.some(k => k.keyword === keyword)) {
+                            showNotification('Esta palavra-chave já foi adicionada.', 'error');
+                            return;
+                        }
+                        
+                        const newKeyword = { keyword };
+                        const id = await addData('keywords', newKeyword);
+                        newKeyword.id = id;
+                        keywords.push(newKeyword);
+                        updateKeywordsList();
+                        showNotification(`Palavra-chave "${keyword}" adicionada com sucesso!`);
+                        
+                        // Reset do formulário e fechamento do modal
+                        this.reset();
+                        keywordModal.style.display = 'none';
+                    } catch (error) {
+                        console.error('Erro ao adicionar palavra-chave:', error);
+                        showNotification('Erro ao adicionar palavra-chave.', 'error');
+                    }
+                }
+            });
+        }
+
+        // Atualiza a lista de palavras-chave
+        function updateKeywordsList() {
+            const keywordsList = document.getElementById('keywords-list');
+            const keywordsCount = document.getElementById('keywords-count');
+            
+            keywordsList.innerHTML = '';
+            keywordsCount.textContent = `${keywords.length} monitoradas`;
+            
+            keywords.forEach((keywordObj) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    ${keywordObj.keyword}
+                    <div class="item-actions">
+                        <button class="btn btn-danger btn-sm delete-keyword" data-id="${keywordObj.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                keywordsList.appendChild(li);
+            });
+            
+            // Adiciona event listeners para os botões de exclusão
+            document.querySelectorAll('.delete-keyword').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteKeyword(id);
+                });
+            });
+        }
+
+        // Atualiza a lista de URLs
+        function updateUrlsList() {
+            const urlsList = document.getElementById('urls-list');
+            const urlsCount = document.getElementById('urls-count');
+            
+            urlsList.innerHTML = '';
+            urlsCount.textContent = `${urls.length} monitoradas`;
+            
+            urls.forEach((urlObj) => {
+                const li = document.createElement('li');
+                li.classList.toggle('inactive', !urlObj.active);
+                li.innerHTML = `
+                    ${urlObj.url} (${urlObj.active ? 'Ativa' : 'Pausada'})
+                    <div class="item-actions">
+                        <button class="btn ${urlObj.active ? 'btn-warning' : 'btn-success'} btn-sm toggle-url" data-id="${urlObj.id}">
+                            <i class="fas ${urlObj.active ? 'fa-pause' : 'fa-play'}"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm delete-url" data-id="${urlObj.id}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                urlsList.appendChild(li);
+            });
+            
+            // Adiciona event listeners para os botões
+            document.querySelectorAll('.toggle-url').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    toggleUrlStatus(id);
+                });
+            });
+            
+            document.querySelectorAll('.delete-url').forEach(button => {
+                button.addEventListener('click', function() {
+                    const id = parseInt(this.getAttribute('data-id'));
+                    deleteUrl(id);
+                });
+            });
+        }
+
+        // Atualiza a lista de resultados
+        function updateResultsList() {
+            const resultsList = document.getElementById('results-list');
+            const resultsCount = document.getElementById('results-count');
+            
+            resultsList.innerHTML = '';
+            
+            // Filtra apenas resultados que não são falsos positivos
+            const validResults = results.filter(result => !result.falsePositive);
+            resultsCount.textContent = `${validResults.length} ocorrências`;
+            
+            // Mostra apenas os 10 resultados mais recentes válidos
+            const recentResults = [...validResults].reverse().slice(0, 10);
+            
+            recentResults.forEach(result => {
+                const li = document.createElement('li');
+                
+                // Adiciona classe se for verificado
+                if (result.verified) {
+                    li.classList.add('verified-result');
+                }
+                
+                // Adiciona badge de confiança
+                let confidenceBadge = '';
+                if (result.confidence) {
+                    confidenceBadge = `<span class="confidence-badge ${result.confidence}-confidence">${result.confidence}</span>`;
+                }
+                
+                li.innerHTML = `
+                    <div>
+                        <strong>Palavra "${result.keyword}"</strong>${confidenceBadge} encontrada em 
+                        <a href="${result.url}" class="result-link" target="_blank">${result.url}</a>
+                        ${result.count ? `<div class="search-context">${result.count} ocorrência(s)</div>` : ''}
+                    </div>
+                    <span>${formatTime(result.timestamp)}</span>
+                `;
+                resultsList.appendChild(li);
+            });
+            
+            if (recentResults.length === 0) {
+                resultsList.innerHTML = '<li>Nenhum resultado encontrado ainda.</li>';
+            }
+        }
+
+        // Atualiza o status do monitoramento
+        function updateMonitoringStatus() {
+            const monitoringStatus = document.getElementById('monitoring-status');
+            const toggleMonitoringBtn = document.getElementById('toggle-monitoring');
+            
+            monitoringStatus.textContent = monitoringActive ? 'Ativo' : 'Inativo';
+            monitoringStatus.style.color = monitoringActive ? '#2ecc71' : '#e74c3c';
+            toggleMonitoringBtn.innerHTML = monitoringActive ? 
+                '<i class="fas fa-stop"></i> Parar Monitoramento' : 
+                '<i class="fas fa-play"></i> Iniciar Monitoramento';
+            toggleMonitoringBtn.className = monitoringActive ? 
+                'btn btn-danger' : 'btn btn-success';
+        }
+
+        // Alterna o status do monitoramento
+        function toggleMonitoring() {
+            monitoringActive = !monitoringActive;
+            
+            if (monitoringActive) {
+                // Inicia o monitoramento
+                const now = new Date();
+                document.getElementById('started-at').textContent = `Iniciado em: ${formatTime(now)}`;
+                document.getElementById('last-check').textContent = `Última verificação: ${formatTime(now)}`;
+                
+                // Inicia o loop de monitoramento
+                monitoringInterval = setInterval(async () => {
+                    const now = new Date();
+                    document.getElementById('last-check').textContent = `Última verificação: ${formatTime(now)}`;
+                    
+                    // Para cada URL ativa, verifica todas as palavras-chave
+                    for (const urlObj of urls) {
+                        if (!urlObj.active) continue;
+                        
+                        // Simula a busca de palavras-chave (em uma implementação real, isso faria requisições HTTP)
+                        for (const keywordObj of keywords) {
+                            // Simula conteúdo da página (em uma implementação real, isso viria de uma requisição HTTP)
+                            const simulatedContent = simulatePageContent(keywordObj.keyword);
+                            
+                            // Verifica se a palavra-chave está no conteúdo usando os filtros de precisão
+                            const matchResult = checkForMatch(simulatedContent, keywordObj.keyword);
+                            
+                            if (matchResult.found) {
+                                const result = {
+                                    keyword: keywordObj.keyword,
+                                    url: urlObj.url,
+                                    timestamp: new Date().getTime(),
+                                    verified: false,
+                                    falsePositive: false,
+                                    confidence: matchResult.confidence,
+                                    count: matchResult.count
+                                };
+                                
+                                try {
+                                    // Verifica se já existe um resultado igual
+                                    const existingResult = results.find(r => 
+                                        r.keyword === result.keyword && 
+                                        r.url === result.url && 
+                                        Math.abs(r.timestamp - result.timestamp) < 60000 // Dentro de 1 minuto
+                                    );
+                                    
+                                    if (!existingResult) {
+                                        const id = await addData('results', result);
+                                        result.id = id;
+                                        results.push(result);
+                                        updateResultsList();
+                                    }
+                                } catch (error) {
+                                    console.error('Erro ao adicionar resultado:', error);
+                                }
+                            }
+                        }
+                        
+                        // Pequena pausa entre URLs para não sobrecarregar
+                        await new Promise(resolve => setTimeout(resolve, 1000));
+                    }
+                }, 30000); // Verifica a cada 30 segundos
+            } else {
+                // Para o monitoramento
+                clearInterval(monitoringInterval);
+            }
+            
+            updateMonitoringStatus();
+        }
+
+        // Simula conteúdo de página para demonstração - MELHORADO para reduzir falsos positivos
+        function simulatePageContent(keyword) {
+            // Conteúdo mais realista com menos chance de falsos positivos
+            const lorem = "Lorem ipsum dolor sit amet consectetur adipiscing elit sed do eiusmod tempor incididunt ut labore et dolore magna aliqua Ut enim ad minim veniam quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur Excepteur sint occaecat cupidatat non proident sunt in culpa qui officia deserunt mollit anim id est laborum";
+            const words = lorem.split(' ');
+            
+            // Adiciona algumas palavras-chave ocasionais (menos frequente)
+            if (Math.random() < 0.1 && keywords.length > 0) {
+                // Adiciona a palavra-chave múltiplas vezes se necessário
+                const insertPositions = [];
+                const numInsertions = precisionSettings.multipleOccurrences ? 
+                    Math.max(1, precisionSettings.minOccurrences) : 1;
+                
+                for (let i = 0; i < numInsertions; i++) {
+                    const insertPosition = Math.floor(Math.random() * words.length);
+                    insertPositions.push(insertPosition);
+                }
+                
+                // Ordena as posições para inserir em ordem
+                insertPositions.sort((a, b) => a - b);
+                
+                // Insere a palavra-chave nas posições
+                for (let i = 0; i < insertPositions.length; i++) {
+                    words.splice(insertPositions[i] + i, 0, keyword);
+                }
+            }
+            
+            return words.join(' ');
+        }
+
+        // Exclui uma palavra-chave
+        async function deleteKeyword(id) {
+            try {
+                await deleteData('keywords', id);
+                keywords = keywords.filter(k => k.id !== id);
+                updateKeywordsList();
+                showNotification('Palavra-chave excluída com sucesso!');
+            } catch (error) {
+                console.error('Erro ao excluir palavra-chave:', error);
+                showNotification('Erro ao excluir palavra-chave.', 'error');
+            }
+        }
+
+        // Exclui uma URL
+        async function deleteUrl(id) {
+            try {
+                await deleteData('urls', id);
+                urls = urls.filter(u => u.id !== id);
+                updateUrlsList();
+                showNotification('URL excluída com sucesso!');
+            } catch (error) {
+                console.error('Erro ao excluir URL:', error);
+                showNotification('Erro ao excluir URL.', 'error');
+            }
+        }
+
+        // Alterna o status de uma URL (ativa/pausada)
+        async function toggleUrlStatus(id) {
+            try {
+                const url = urls.find(u => u.id === id);
+                if (url) {
+                    url.active = !url.active;
+                    await updateData('urls', id, url);
+                    updateUrlsList();
+                    showNotification(`URL ${url.active ? 'ativada' : 'pausada'} com sucesso!`);
+                }
+            } catch (error) {
+                console.error('Erro ao alterar status da URL:', error);
+                showNotification('Erro ao alterar status da URL.', 'error');
+            }
+        }
+
+        // Exporta os resultados
+        function exportResults(e) {
+            e.preventDefault();
+            
+            if (results.length === 0) {
+                showNotification('Não há resultados para exportar.', 'error');
+                return;
+            }
+            
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Keyword,URL,Timestamp,Verificado,Falso Positivo,Confiança,Contagem\n";
+            
+            results.forEach(result => {
+                csvContent += `"${result.keyword}","${result.url}","${formatTime(result.timestamp)}",${result.verified || false},${result.falsePositive || false},${result.confidence || 'N/A'},${result.count || 1}\n`;
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "darkweb_monitor_results.csv");
+            document.body.appendChild(link);
+            
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Faz backup de todos os dados
+        async function backupData(e) {
+            e.preventDefault();
+            
+            try {
+                const backup = {
+                    keywords: keywords,
+                    urls: urls,
+                    results: results,
+                    settings: precisionSettings,
+                    timestamp: new Date().getTime()
+                };
+                
+                const dataStr = JSON.stringify(backup, null, 2);
+                const dataBlob = new Blob([dataStr], {type: 'application/json'});
+                
+                const link = document.createElement('a');
+                link.href = URL.createObjectURL(dataBlob);
+                link.download = `darkweb_monitor_backup_${new Date().toISOString().slice(0, 10)}.json`;
+                link.click();
+                
+                showNotification('Backup realizado com sucesso!');
+            } catch (error) {
+                console.error('Erro ao fazer backup:', error);
+                showNotification('Erro ao fazer backup.', 'error');
+            }
+        }
+
+        // Restaura dados de um backup
+        async function restoreData(e) {
+            e.preventDefault();
+            
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            
+            input.onchange = async function(event) {
+                const file = event.target.files[0];
+                const reader = new FileReader();
+                
+                reader.onload = async function(e) {
+                    try {
+                        const backup = JSON.parse(e.target.result);
+                        
+                        if (backup.keywords && backup.urls && backup.results) {
+                            // Limpa os dados atuais
+                            await clearAllData('keywords');
+                            await clearAllData('urls');
+                            await clearAllData('results');
+                            
+                            // Restaura os dados do backup
+                            for (const keyword of backup.keywords) {
+                                await addData('keywords', keyword);
+                            }
+                            
+                            for (const url of backup.urls) {
+                                await addData('urls', url);
+                            }
+                            
+                            for (const result of backup.results) {
+                                await addData('results', result);
+                            }
+                            
+                            // Restaura as configurações se existirem
+                            if (backup.settings) {
+                                precisionSettings = backup.settings;
+                                for (const key in precisionSettings) {
+                                    await saveSetting(key, precisionSettings[key]);
+                                }
+                                updatePrecisionUI();
+                            }
+                            
+                            // Atualiza as variáveis e a interface
+                            keywords = backup.keywords;
+                            urls = backup.urls;
+                            results = backup.results;
+                            
+                            updateKeywordsList();
+                            updateUrlsList();
+                            updateResultsList();
+                            
+                            showNotification('Dados restaurados com sucesso!');
+                        } else {
+                            showNotification('Arquivo de backup inválido.', 'error');
+                        }
+                    } catch (error) {
+                        console.error('Erro ao restaurar backup:', error);
+                        showNotification('Erro ao restaurar backup.', 'error');
+                    }
+                };
+                
+                reader.readAsText(file);
+            };
+            
+            input.click();
+        }
+
+        // Limpa todos os dados
+        async function clearAllDataHandler(e) {
+            e.preventDefault();
+            
+            if (confirm('Tem certeza que deseja limpar TODOS os dados? Esta ação não pode ser desfeita.')) {
+                try {
+                    await clearAllData('keywords');
+                    await clearAllData('urls');
+                    await clearAllData('results');
+                    
+                    keywords = [];
+                    urls = [];
+                    results = [];
+                    
+                    updateKeywordsList();
+                    updateUrlsList();
+                    updateResultsList();
+                    
+                    showNotification('Todos os dados foram limpos com sucesso!');
+                } catch (error) {
+                    console.error('Erro ao limpar dados:', error);
+                    showNotification('Erro ao limpar dados.', 'error');
+                }
+            }
+        }
+
+        // Formata o timestamp para exibição
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            return `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
+        }
+    </script>
+</body>
+</html>

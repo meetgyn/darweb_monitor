@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Web Monitor</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #1a1a2e;
+            color: #e6e6e6;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header e Navegação */
+        header {
+            background-color: #16213e;
+            padding: 15px 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #4cc9f0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin-left: 25px;
+        }
+
+        .nav-menu a {
+            color: #e6e6e6;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            padding: 8px 12px;
+            border-radius: 4px;
+        }
+
+        .nav-menu a:hover {
+            color: #4cc9f0;
+            background-color: rgba(76, 201, 240, 0.1);
+        }
+
+        /* Dashboard */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 25px 0;
+        }
+
+        .dashboard-title {
+            font-size: 2.2rem;
+            color: #4cc9f0;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            background-color: #16213e;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        .status-active {
+            background-color: #2ecc71;
+        }
+
+        .status-inactive {
+            background-color: #e74c3c;
+        }
+
+        /* Grid de Widgets */
+        .widgets-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .widget {
+            background-color: #16213e;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .widget-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2a2a4a;
+        }
+
+        .widget-title {
+            font-size: 1.4rem;
+            color: #4cc9f0;
+        }
+
+        .widget-content {
+            min-height: 200px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        /* Cores dos Widgets */
+        .widget-blue {
+            border-top: 5px solid #3498db;
+        }
+
+        .widget-green {
+            border-top: 5px solid #2ecc71;
+        }
+
+        .widget-orange {
+            border-top: 5px solid #f39c12;
+        }
+
+        .widget-light-blue {
+            border-top: 5px solid #4cc9f0;
+        }
+
+        /* Listas */
+        .item-list {
+            list-style: none;
+        }
+
+        .item-list li {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background-color: #1a1a2e;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .item-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-success {
+            background-color: #2ecc71;
+            color: white;
+        }
+
+        .btn-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        .btn-light {
+            background-color: #4cc9f0;
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        /* Instruções */
+        .instructions {
+            background-color: #16213e;
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .instructions h2 {
+            color: #4cc9f0;
+            margin-bottom: 15px;
+        }
+
+        .instructions ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 10px;
+        }
+
+        .warning {
+            background-color: #1a1a2e;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #f39c12;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #16213e;
+            width: 500px;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #2a2a4a;
+        }
+
+        .modal-title {
+            font-size: 1.5rem;
+            color: #4cc9f0;
+        }
+
+        .close {
+            color: #aaa;
+            font-size: 1.8rem;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #e6e6e6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            background-color: #1a1a2e;
+            border: 1px solid #2a2a4a;
+            border-radius: 4px;
+            color: #e6e6e6;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #4cc9f0;
+        }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .widgets-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .nav-menu li {
+                margin: 5px 10px;
+            }
+        }
+
+        /* Estado inativo para URLs */
+        .inactive {
+            opacity: 0.6;
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho com Menu -->
+    <header>
+        <nav>
+            <div class="logo">DarkWeb Monitor</div>
+            <ul class="nav-menu">
+                <li><a href="#" id="menu-urls"><i class="fas fa-link"></i> URLs</a></li>
+                <li><a href="#" id="menu-keywords"><i class="fas fa-key"></i> Palavras-chave</a></li>
+                <li><a href="#" id="export-results"><i class="fas fa-download"></i> Exportar</a></li>
+                <li><a href="#" id="show-help"><i class="fas fa-info-circle"></i> Ajuda</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Cabeçalho do Dashboard -->
+        <div class="dashboard-header">
+            <h1 class="dashboard-title">Dashboard</h1>
+            <div class="status-indicator">
+                <div class="status-dot status-active"></div>
+                TOR Ativo (Porta 9050)
+            </div>
+        </div>
+
+        <!-- Grid de Widgets -->
+        <div class="widgets-grid">
+            <!-- Widget Palavras-chave -->
+            <div class="widget widget-blue">
+                <div class="widget-header">
+                    <h2 class="widget-title">Palavras-chave</h2>
+                    <span id="keywords-count">0 monitoradas</span>
+                </div>
+                <div class="widget-content">
+                    <ul class="item-list" id="keywords-list">
+                        <!-- Itens serão adicionados dinamicamente via JavaScript -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Widget URLs -->
+            <div class="widget widget-green">
+                <div class="widget-header">
+                    <h2 class="widget-title">URLs</h2>
+                    <span id="urls-count">0 monitoradas</span>
+                </div>
+                <div class="widget-content">
+                    <ul class="item-list" id="urls-list">
+                        <!-- Itens serão adicionados dinamicamente via JavaScript -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Widget Resultados -->
+            <div class="widget widget-orange full-width">
+                <div class="widget-header">
+                    <h2 class="widget-title">Resultados</h2>
+                    <span id="results-count">0 ocorrências</span>
+                </div>
+                <div class="widget-content">
+                    <ul class="item-list" id="results-list">
+                        <!-- Itens serão adicionados dinamicamente via JavaScript -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Widget Monitoramento -->
+            <div class="widget widget-light-blue">
+                <div class="widget-header">
+                    <h2 class="widget-title">Monitoramento</h2>
+                </div>
+                <div class="widget-content">
+                    <p>Status: <strong id="monitoring-status">Inativo</strong></p>
+                    <p id="started-at">Iniciado em: --/--/---- --:--</p>
+                    <p id="last-check">Última verificação: --/--/---- --:--</p>
+                    <div style="margin-top: 20px;">
+                        <button id="toggle-monitoring" class="btn btn-success"><i class="fas fa-play"></i> Iniciar Monitoramento</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Instruções de Uso -->
+        <div class="instructions">
+            <h2>Instruções de Uso</h2>
+            <ol>
+                <li>Certifique-se de que o TOR está rodando (porta 9050)</li>
+                <li>Configure as palavras-chave que deseja monitorar</li>
+                <li>Adicione URLs .onion para monitoramento</li>
+                <li>Inicie o monitoramento e acompanhe os resultados</li>
+            </ol>
+            <div class="warning">
+                <strong>Aviso:</strong> Esta ferramenta é apenas para fins educacionais e de segurança legítima. 
+                Use apenas para monitorar suas próprias informações e sempre respeite as leis locais.
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar URL -->
+    <div id="urlModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Adicionar URL</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="urlForm">
+                <div class="form-group">
+                    <label for="urlInput">URL .onion</label>
+                    <input type="text" id="urlInput" class="form-control" placeholder="Digite a URL .onion" required>
+                </div>
+                <button type="submit" class="btn btn-success">Adicionar URL</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal para Adicionar Palavra-chave -->
+    <div id="keywordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Adicionar Palavra-chave</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="keywordForm">
+                <div class="form-group">
+                    <label for="keywordInput">Palavra-chave</label>
+                    <input type="text" id="keywordInput" class="form-control" placeholder="Digite a palavra-chave" required>
+                </div>
+                <button type="submit" class="btn btn-success">Adicionar Palavra-chave</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal de Ajuda -->
+    <div id="helpModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Ajuda</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="instructions">
+                <h2>Instruções de Uso</h2>
+                <ol>
+                    <li>Certifique-se de que o TOR está rodando (porta 9050)</li>
+                    <li>Configure as palavras-chave que deseja monitorar</li>
+                    <li>Adicione URLs .onion para monitoramento</li>
+                    <li>Inicie o monitoramento e acompanhe os resultados</li>
+                </ol>
+                <div class="warning">
+                    <strong>Aviso:</strong> Esta ferramenta é apenas para fins educacionais e de segurança legítima. 
+                    Use apenas para monitorar suas próprias informações e sempre respeite as leis locais.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dados da aplicação
+        let keywords = JSON.parse(localStorage.getItem('darkweb-keywords')) || [];
+        let urls = JSON.parse(localStorage.getItem('darkweb-urls')) || [];
+        let results = JSON.parse(localStorage.getItem('darkweb-results')) || [];
+        let monitoringActive = false;
+        let monitoringInterval = null;
+
+        // Elementos da interface
+        const keywordsList = document.getElementById('keywords-list');
+        const urlsList = document.getElementById('urls-list');
+        const resultsList = document.getElementById('results-list');
+        const keywordsCount = document.getElementById('keywords-count');
+        const urlsCount = document.getElementById('urls-count');
+        const resultsCount = document.getElementById('results-count');
+        const monitoringStatus = document.getElementById('monitoring-status');
+        const startedAt = document.getElementById('started-at');
+        const lastCheck = document.getElementById('last-check');
+        const toggleMonitoringBtn = document.getElementById('toggle-monitoring');
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            updateKeywordsList();
+            updateUrlsList();
+            updateResultsList();
+            updateMonitoringStatus();
+            
+            // Event listeners para os modais
+            setupModals();
+            
+            // Event listener para o botão de monitoramento
+            toggleMonitoringBtn.addEventListener('click', toggleMonitoring);
+            
+            // Event listener para exportação
+            document.getElementById('export-results').addEventListener('click', exportResults);
+            
+            // Event listener para ajuda
+            document.getElementById('show-help').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('helpModal').style.display = 'flex';
+            });
+        });
+
+        // Configuração dos modais
+        function setupModals() {
+            // Elementos dos modais
+            const urlModal = document.getElementById('urlModal');
+            const keywordModal = document.getElementById('keywordModal');
+            const helpModal = document.getElementById('helpModal');
+            
+            // Botões de abertura
+            const menuUrls = document.getElementById('menu-urls');
+            const menuKeywords = document.getElementById('menu-keywords');
+            
+            // Botões de fechar
+            const closeButtons = document.querySelectorAll('.close');
+            
+            // Abrir modal de URLs
+            menuUrls.addEventListener('click', function(e) {
+                e.preventDefault();
+                urlModal.style.display = 'flex';
+            });
+            
+            // Abrir modal de palavras-chave
+            menuKeywords.addEventListener('click', function(e) {
+                e.preventDefault();
+                keywordModal.style.display = 'flex';
+            });
+            
+            // Fechar modais
+            closeButtons.forEach(function(button) {
+                button.addEventListener('click', function() {
+                    urlModal.style.display = 'none';
+                    keywordModal.style.display = 'none';
+                    helpModal.style.display = 'none';
+                });
+            });
+            
+            // Fechar modal clicando fora dele
+            window.addEventListener('click', function(e) {
+                if (e.target === urlModal) urlModal.style.display = 'none';
+                if (e.target === keywordModal) keywordModal.style.display = 'none';
+                if (e.target === helpModal) helpModal.style.display = 'none';
+            });
+            
+            // Submissão dos formulários
+            document.getElementById('urlForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const urlInput = document.getElementById('urlInput');
+                const url = urlInput.value.trim();
+                
+                if (url && !urls.includes(url)) {
+                    urls.push({url, active: true});
+                    localStorage.setItem('darkweb-urls', JSON.stringify(urls));
+                    updateUrlsList();
+                    alert(`URL ${url} adicionada com sucesso!`);
+                } else if (urls.includes(url)) {
+                    alert('Esta URL já foi adicionada!');
+                }
+                
+                this.reset();
+                urlModal.style.display = 'none';
+            });
+            
+            document.getElementById('keywordForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const keywordInput = document.getElementById('keywordInput');
+                const keyword = keywordInput.value.trim();
+                
+                if (keyword && !keywords.includes(keyword)) {
+                    keywords.push(keyword);
+                    localStorage.setItem('darkweb-keywords', JSON.stringify(keywords));
+                    updateKeywordsList();
+                    alert(`Palavra-chave "${keyword}" adicionada com sucesso!`);
+                } else if (keywords.includes(keyword)) {
+                    alert('Esta palavra-chave já foi adicionada!');
+                }
+                
+                this.reset();
+                keywordModal.style.display = 'none';
+            });
+        }
+
+        // Atualiza a lista de palavras-chave
+        function updateKeywordsList() {
+            keywordsList.innerHTML = '';
+            keywordsCount.textContent = `${keywords.length} monitoradas`;
+            
+            keywords.forEach((keyword, index) => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    ${keyword}
+                    <div class="item-actions">
+                        <button class="btn btn-danger btn-sm delete-keyword" data-index="${index}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                keywordsList.appendChild(li);
+            });
+            
+            // Adiciona event listeners para os botões de exclusão
+            document.querySelectorAll('.delete-keyword').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    deleteKeyword(index);
+                });
+            });
+        }
+
+        // Atualiza a lista de URLs
+        function updateUrlsList() {
+            urlsList.innerHTML = '';
+            urlsCount.textContent = `${urls.length} monitoradas`;
+            
+            urls.forEach((item, index) => {
+                const li = document.createElement('li');
+                li.classList.toggle('inactive', !item.active);
+                li.innerHTML = `
+                    ${item.url} (${item.active ? 'Ativa' : 'Pausada'})
+                    <div class="item-actions">
+                        <button class="btn ${item.active ? 'btn-warning' : 'btn-success'} btn-sm toggle-url" data-index="${index}">
+                            <i class="fas ${item.active ? 'fa-pause' : 'fa-play'}"></i>
+                        </button>
+                        <button class="btn btn-danger btn-sm delete-url" data-index="${index}">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                urlsList.appendChild(li);
+            });
+            
+            // Adiciona event listeners para os botões
+            document.querySelectorAll('.toggle-url').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    toggleUrlStatus(index);
+                });
+            });
+            
+            document.querySelectorAll('.delete-url').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    deleteUrl(index);
+                });
+            });
+        }
+
+        // Atualiza a lista de resultados
+        function updateResultsList() {
+            resultsList.innerHTML = '';
+            resultsCount.textContent = `${results.length} ocorrências`;
+            
+            // Mostra apenas os 5 resultados mais recentes
+            const recentResults = [...results].reverse().slice(0, 5);
+            
+            recentResults.forEach(result => {
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    Palavra "${result.keyword}" encontrada em ${result.url}
+                    <span>${formatTime(result.timestamp)}</span>
+                `;
+                resultsList.appendChild(li);
+            });
+            
+            if (recentResults.length === 0) {
+                resultsList.innerHTML = '<li>Nenhum resultado encontrado ainda.</li>';
+            }
+        }
+
+        // Atualiza o status do monitoramento
+        function updateMonitoringStatus() {
+            monitoringStatus.textContent = monitoringActive ? 'Ativo' : 'Inativo';
+            monitoringStatus.style.color = monitoringActive ? '#2ecc71' : '#e74c3c';
+            toggleMonitoringBtn.innerHTML = monitoringActive ? 
+                '<i class="fas fa-stop"></i> Parar Monitoramento' : 
+                '<i class="fas fa-play"></i> Iniciar Monitoramento';
+            toggleMonitoringBtn.className = monitoringActive ? 
+                'btn btn-danger' : 'btn btn-success';
+        }
+
+        // Alterna o status do monitoramento
+        function toggleMonitoring() {
+            monitoringActive = !monitoringActive;
+            
+            if (monitoringActive) {
+                // Inicia o monitoramento
+                startedAt.textContent = `Iniciado em: ${formatTime(new Date())}`;
+                lastCheck.textContent = `Última verificação: ${formatTime(new Date())}`;
+                
+                // Simula a verificação periódica
+                monitoringInterval = setInterval(() => {
+                    lastCheck.textContent = `Última verificação: ${formatTime(new Date())}`;
+                    
+                    // Simula a descoberta de resultados (apenas para demonstração)
+                    if (Math.random() > 0.7 && keywords.length > 0 && urls.length > 0) {
+                        const randomKeyword = keywords[Math.floor(Math.random() * keywords.length)];
+                        const randomUrl = urls[Math.floor(Math.random() * urls.length)];
+                        
+                        if (randomUrl.active) {
+                            const result = {
+                                keyword: randomKeyword,
+                                url: randomUrl.url,
+                                timestamp: new Date().getTime()
+                            };
+                            
+                            results.push(result);
+                            localStorage.setItem('darkweb-results', JSON.stringify(results));
+                            updateResultsList();
+                        }
+                    }
+                }, 5000); // Verifica a cada 5 segundos (apenas para demonstração)
+            } else {
+                // Para o monitoramento
+                clearInterval(monitoringInterval);
+            }
+            
+            updateMonitoringStatus();
+        }
+
+        // Exclui uma palavra-chave
+        function deleteKeyword(index) {
+            if (confirm(`Tem certeza que deseja excluir a palavra-chave "${keywords[index]}"?`)) {
+                keywords.splice(index, 1);
+                localStorage.setItem('darkweb-keywords', JSON.stringify(keywords));
+                updateKeywordsList();
+            }
+        }
+
+        // Exclui uma URL
+        function deleteUrl(index) {
+            if (confirm(`Tem certeza que deseja excluir a URL "${urls[index].url}"?`)) {
+                urls.splice(index, 1);
+                localStorage.setItem('darkweb-urls', JSON.stringify(urls));
+                updateUrlsList();
+            }
+        }
+
+        // Alterna o status de uma URL (ativa/pausada)
+        function toggleUrlStatus(index) {
+            urls[index].active = !urls[index].active;
+            localStorage.setItem('darkweb-urls', JSON.stringify(urls));
+            updateUrlsList();
+        }
+
+        // Exporta os resultados
+        function exportResults(e) {
+            e.preventDefault();
+            
+            if (results.length === 0) {
+                alert('Não há resultados para exportar.');
+                return;
+            }
+            
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Keyword,URL,Timestamp\n";
+            
+            results.forEach(result => {
+                csvContent += `"${result.keyword}","${result.url}","${formatTime(result.timestamp)}"\n`;
+            });
+            
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", "darkweb_monitor_results.csv");
+            document.body.appendChild(link);
+            
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Formata o timestamp para exibição
+        function formatTime(timestamp) {
+            const date = new Date(timestamp);
+            return `${date.toLocaleDateString()} ${date.toLocaleTimeString()}`;
+        }
+    </script>
+</body>
+</html>
